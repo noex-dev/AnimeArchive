@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: animearchive
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:animearchive}
+    username: ${DB_USER:animearchive}
+    password: ${DB_PASSWORD:animearchive}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+animearchive:
+  import-file: ${IMPORT_FILE:/import/data.json}
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:changeme}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-please-override-via-env-0123456789}
+    expiration-hours: ${JWT_EXPIRATION_HOURS:24}

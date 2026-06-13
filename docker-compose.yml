@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-animearchive}
+      POSTGRES_USER: ${DB_USER:-animearchive}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-animearchive}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-animearchive} -d ${DB_NAME:-animearchive}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-animearchive}
+      DB_USER: ${DB_USER:-animearchive}
+      DB_PASSWORD: ${DB_PASSWORD:-animearchive}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-please-override-via-env-0123456789}
+      IMPORT_FILE: /import/data.json
+    volumes:
+      - ./data/data.json:/import/data.json:ro
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+
+volumes:
+  pgdata:

@@ -1,0 +1,40 @@
+# Interne Notizen / lokale Tool-Konfiguration — nicht im Repo
+CLAUDE/
+.claude/
+
+# Persönliche Daten — nur das Beispiel wird committet
+data/data.json
+
+# Secrets / Umgebung
+.env
+.env.*
+!.env.example
+
+# Backend (Kotlin / Gradle)
+backend/build/
+backend/.gradle/
+backend/.kotlin/
+*.class
+
+# Frontend (Angular / Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-error.log*
+
+# Nix
+.direnv/
+result
+result-*
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db

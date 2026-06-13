@@ -1,0 +1,71 @@
+{
+  "Anime": {
+    "2021": {
+      "Sample Anime: First Season": {
+        "year": 2021,
+        "entryDate": "2024-01-15",
+        "score": 8,
+        "description": "Example entry. Replace this file's content (or copy it to data.json) with your own catalog.",
+        "imageUrl": "https://example.com/covers/sample-anime.jpg",
+        "overallNumber": 1,
+        "yearNumber": 1,
+        "episodes": 12,
+        "seasons": 1,
+        "status": "Finished"
+      },
+      "Another Sample Anime": {
+        "year": 2021,
+        "entryDate": "2024-02-03",
+        "score": 7,
+        "description": "A second example anime entry with an ongoing status.",
+        "imageUrl": "https://example.com/covers/another-anime.jpg",
+        "overallNumber": 2,
+        "yearNumber": 2,
+        "episodes": 24,
+        "seasons": 2,
+        "status": "Ongoing"
+      }
+    },
+    "2022": {
+      "Announced Sample Anime": {
+        "year": 2022,
+        "entryDate": "2024-03-20",
+        "score": 9,
+        "description": "Example of an announced entry that carries a continuation note.",
+        "imageUrl": "https://example.com/covers/announced-anime.jpg",
+        "overallNumber": 3,
+        "yearNumber": 1,
+        "episodes": 0,
+        "seasons": 0,
+        "status": "Announced",
+        "continuationNote": "Season 2 announced"
+      }
+    }
+  },
+  "Movie": {
+    "2022": {
+      "Sample Movie": {
+        "year": 2022,
+        "entryDate": "2024-04-10",
+        "score": 9,
+        "description": "Example movie entry. Movies have no episode, season or status fields.",
+        "imageUrl": "https://example.com/covers/sample-movie.jpg",
+        "overallNumber": 1,
+        "yearNumber": 1
+      }
+    }
+  },
+  "OVA": {
+    "2023": {
+      "Sample OVA": {
+        "year": 2023,
+        "entryDate": "2024-05-05",
+        "score": 7,
+        "description": "Example OVA entry.",
+        "imageUrl": "https://example.com/covers/sample-ova.jpg",
+        "overallNumber": 1,
+        "yearNumber": 1
+      }
+    }
+  }
+}
